@@ -5,6 +5,7 @@ import csiCertificate from "../assets/certificates/Csi.png";
 import excelCertificate from "../assets/certificates/Excel.png";
 import jpCertificate from "../assets/certificates/Jp.jpg";
 import sathyabamaCertificate from "../assets/certificates/Sathyabama.pdf";
+import sathyabamaPreview from "../assets/certificates/Sathyabama.png";
 
 // Add real certificates here as they're earned — do not invent certificates.
 // Each item supports: name, issuer, date, image, link
@@ -34,6 +35,7 @@ const CERTIFICATES = [
     name: "AI IGNITE",
     issuer: "Shree Venkateshwara Hi-Tech Engineering College",
     date: "2026",
+    image: sathyabamaPreview,
     link: sathyabamaCertificate,
   },
 ];
