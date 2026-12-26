@@ -22,7 +22,7 @@ export default function Contact() {
   return (
     <section id="contact" className="py-28 lg:py-32 border-t border-white/[0.06]">
       <div className="max-w-6xl mx-auto px-6 lg:px-8">
-        <SectionHeading title="Let's Build Something" kicker="Have an idea, project, or opportunity? Let's connect." />
+        <SectionHeading title="Let's Build Something" />
 
         <div className="grid lg:grid-cols-2 gap-10">
           <Reveal as="form" className="glass-panel rounded-3xl p-8 space-y-5" onSubmit={handleSubmit}>

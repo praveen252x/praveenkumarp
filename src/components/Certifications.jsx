@@ -33,10 +33,11 @@ const CERTIFICATES = [
   },
   {
     name: "AI IGNITE",
-    issuer: "Shree Venkateshwara Hi-Tech Engineering College",
+    issuer: "Sathyabama University",
     date: "2026",
     image: sathyabamaPreview,
     link: sathyabamaCertificate,
+    highlightIssuer: true,
   },
 ];
 
@@ -76,7 +77,14 @@ export default function Certifications() {
                   {cert.name}
                 </h4>
                 <p className="text-white/50 text-sm mt-1">
-                  Issued by: {cert.issuer}
+                  Issued by:{" "}
+                  {cert.highlightIssuer ? (
+                    <span className="font-semibold text-ember-400">
+                      {cert.issuer}
+                    </span>
+                  ) : (
+                    cert.issuer
+                  )}
                 </p>
                 <p className="text-white/35 text-xs mt-1">{cert.date}</p>
                 <a
