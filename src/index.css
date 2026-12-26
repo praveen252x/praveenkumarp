@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background-color: #05060a;
+  background-image:
+    radial-gradient(
+      55% 40% at 85% 0%,
+      rgba(255, 106, 31, 0.09),
+      transparent 60%
+    ),
+    radial-gradient(
+      45% 35% at 5% 15%,
+      rgba(109, 91, 255, 0.08),
+      transparent 60%
+    );
+  background-attachment: fixed;
+}
+
+.page-shell {
+  opacity: 0;
+  animation: pageFadeIn 0.9s ease-out forwards;
+}
+
+.page-content {
+  animation: pageContentRise 0.9s ease-out 0.1s both;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pageContentRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+::selection {
+  background: #ff6a1f;
+  color: #140900;
+}
+
+/* Reusable glass card */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+section {
+  scroll-margin-top: 88px;
+}
+
+.text-gradient-ember {
+  background-image: linear-gradient(
+    120deg,
+    #ffffff 20%,
+    #ffb454 70%,
+    #ff6a1f 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Focus visibility for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #ff6a1f;
+  outline-offset: 2px;
+}
