@@ -1,15 +1,40 @@
 import { Award, ScrollText } from "lucide-react";
 import Reveal from "./ui/Reveal.jsx";
 import SectionHeading from "./ui/SectionHeading.jsx";
+import csiCertificate from "../assets/certificates/Csi.png";
+import excelCertificate from "../assets/certificates/Excel.png";
+import jpCertificate from "../assets/certificates/Jp.jpg";
+import sathyabamaCertificate from "../assets/certificates/Sathyabama.pdf";
 
 // Add real certificates here as they're earned — do not invent certificates.
-// Each item supports: name, issuer, date, link
+// Each item supports: name, issuer, date, image, link
 const CERTIFICATES = [
   {
-    name: "Certificates Collection",
-    issuer: "Google Drive",
-    date: "View all certificates",
-    link: "https://drive.google.com/drive/folders/1TR-Ic4naV6zS6hwU8IojiD-vJYKYmScL",
+    name: "SPARKATHON-2K26",
+    issuer: "CSI College of Engineering Ketti",
+    date: "July-August 2026",
+    image: csiCertificate,
+    link: csiCertificate,
+  },
+  {
+    name: "ANALYTHION 2026",
+    issuer: "Excel Engineering College",
+    date: "September 2026",
+    image: excelCertificate,
+    link: excelCertificate,
+  },
+  {
+    name: "INNOVYXA 2K26 - AI Hackathon",
+    issuer: "J.P. College of Engineering",
+    date: "September 2026",
+    image: jpCertificate,
+    link: jpCertificate,
+  },
+  {
+    name: "AI IGNITE",
+    issuer: "Shree Venkateshwara Hi-Tech Engineering College",
+    date: "2026",
+    link: sathyabamaCertificate,
   },
 ];
 
@@ -26,9 +51,25 @@ export default function Certifications() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {CERTIFICATES.map((cert) => (
               <Reveal key={cert.name} className="glass-panel rounded-2xl p-6">
-                <div className="w-9 h-9 rounded-lg bg-ember-600/15 text-ember-400 flex items-center justify-center mb-4">
-                  <Award size={16} />
-                </div>
+                {cert.image ? (
+                  <a
+                    href={cert.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block mb-4 overflow-hidden rounded-xl border border-white/10"
+                    aria-label={`View ${cert.name} certificate`}
+                  >
+                    <img
+                      src={cert.image}
+                      alt={`${cert.name} certificate`}
+                      className="w-full aspect-[4/3] object-cover object-top transition-transform duration-300 hover:scale-[1.03]"
+                    />
+                  </a>
+                ) : (
+                  <div className="w-9 h-9 rounded-lg bg-ember-600/15 text-ember-400 flex items-center justify-center mb-4">
+                    <Award size={16} />
+                  </div>
+                )}
                 <h4 className="font-display font-semibold text-white">
                   {cert.name}
                 </h4>
@@ -42,7 +83,7 @@ export default function Certifications() {
                   rel="noopener noreferrer"
                   className="inline-block mt-3 text-sm font-semibold text-ember-400 hover:text-ember-300"
                 >
-                  Open Folder
+                  View Certificate
                 </a>
               </Reveal>
             ))}
